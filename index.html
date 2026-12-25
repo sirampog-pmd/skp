@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan SKP Triwulan — Seksi PMD Kec. Sirampog</title>
+  <link rel="icon" type="image/svg+xml" href="https://kaligiri-maju.com/favicon.png">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --ai-color: #6d28d9;
+      --ai-dark: #5b21b6;
+      --ai-light: #f5f3ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-title h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .header-title p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .period-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 10px 14px;
+      border-radius: var(--radius);
+    }
+
+    .period-bar label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .period-bar select,
+    .period-bar input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px 48px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-card .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .stat-card .value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 4px;
+    }
+
+    .stat-card .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-header h2 {
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    /* Panel Integrasi Cloud & AI */
+    .config-card {
+      margin-bottom: 18px;
+      padding: 14px 18px;
+    }
+
+    .config-card summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      list-style: none;
+    }
+
+    .config-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .config-body {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .config-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sync-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .sync-status.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .sync-status.err {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .sync-status.loading {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .label-row label {
+      margin-bottom: 0;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+
+    .ai-box {
+      background: var(--ai-light);
+      border: 1px solid #ddd6fe;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 13px;
+    }
+
+    .ai-box textarea:focus {
+      outline: 2px solid var(--ai-color);
+      border-color: var(--ai-color);
+    }
+
+    .ai-hint {
+      font-size: 0.76rem;
+      color: #5b21b6;
+      margin-top: 5px;
+    }
+
+    .umkm-stats-fields {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 13px;
+    }
+
+    .umkm-stats-fields.active {
+      display: block;
+    }
+
+    .umkm-stats-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+
+    .quick-desa-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .desa-chip {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      transition: 0.12s ease;
+    }
+
+    .desa-chip:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 580px) {
+      .form-row,
+      .form-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .photo-preview-box {
+      margin-top: 8px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+      display: none;
+    }
+
+    .photo-preview-box.active {
+      display: block;
+    }
+
+    .photo-preview-box img {
+      max-width: 100%;
+      max-height: 200px;
+      border-radius: 6px;
+      display: block;
+      object-fit: cover;
+    }
+
+    .photo-preview-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-ai {
+      background: var(--ai-color);
+      color: #fff;
+    }
+
+    .btn-ai:hover {
+      background: var(--ai-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .toolbar select,
+    .toolbar input {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-card {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fff;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .item-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .item-desc {
+      font-size: 0.88rem;
+      color: #334155;
+      margin-top: 6px;
+      white-space: pre-line;
+    }
+
+    .item-ai-report {
+      font-size: 0.87rem;
+      color: #1e293b;
+      background: var(--ai-light);
+      border: 1px solid #ddd6fe;
+      border-left: 3px solid var(--ai-color);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      white-space: pre-line;
+    }
+
+    .item-output {
+      font-size: 0.83rem;
+      color: var(--success);
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 5px 9px;
+      border-radius: 6px;
+      margin-top: 7px;
+    }
+
+    .item-photo-wrap {
+      margin-top: 10px;
+    }
+
+    .item-photo {
+      max-width: 450px;
+      max-height: 300px;
+      width: 100%;
+      object-fit: fill;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      display: block;
+    }
+
+    .item-photo-caption {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .item-list.grid-2-photo {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .item-list.grid-2-photo {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .item-list.grid-2-photo .item-photo {
+      max-width: 100%;
+      width: 100%;
+      height: 175px;
+      object-fit: fill;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .rekap-section {
+      margin-top: 22px;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    table.rekap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+
+    table.rekap-table th,
+    table.rekap-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.rekap-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    table.rekap-table tfoot td {
+      background: #f0fdfa;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .num {
+      text-align: right !important;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .pegawai-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .print-header { display: none; }
+    .print-sign { display: none; }
+    .print-rekap-box { display: none; }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+        font-size: 10.5pt;
+      }
+
+      header,
+      .no-print,
+      .form-card,
+      .toolbar,
+      .item-actions,
+      .rekap-section {
+        display: none !important;
+      }
+
+      body.print-table-mode .main-grid {
+        display: none !important;
+      }
+
+      body.print-table-mode .print-rekap-box {
+        display: block !important;
+        margin-top: 12px;
+      }
+
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .main-grid { display: block; }
+
+      .card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .print-header {
+        display: block;
+        margin-bottom: 14px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 8px;
+      }
+
+      .print-header h2 {
+        font-size: 13.5pt;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .item-list.grid-2-photo {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+
+      .item-card {
+        border: 1px solid #94a3b8;
+        border-left: 3px solid #000;
+        break-inside: avoid;
+        margin-bottom: 8px;
+        padding: 8px 10px;
+      }
+
+      .item-list.grid-2-photo .item-card { margin-bottom: 0; }
+
+      .badge {
+        border: 1px solid #000;
+        background: none;
+        color: #000;
+      }
+
+      .item-output,
+      .item-ai-report {
+        background: none;
+        border: 1px solid #cbd5e1;
+        color: #000;
+      }
+	  
+	  .item-photo-wrap {
+		  text-align: center;
+	  }
+
+      .item-photo {
+        max-width: 450px;
+        max-height: 300px;
+        border-color: #64748b;
+		margin: 0 auto;
+      }
+
+      .item-list.grid-2-photo .item-photo {
+        max-width: 100%;
+        width: 100%;
+        height: 145px;
+		margin: 0 auto;
+      }
+
+      table.rekap-table th,
+      table.rekap-table td {
+        border-color: #64748b;
+        padding: 6px 8px;
+        font-size: 9.5pt;
+      }
+
+      .print-sign {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+        break-inside: avoid;
+        font-size: 10pt;
+      }
+
+      .sign-box {
+        width: 45%;
+        text-align: center;
+      }
+
+      .sign-space { height: 55px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>Laporan SKP Triwulan — Seksi PMD</h1>
+        <p>Kecamatan Sirampog • Rekapitulasi, Narasi AI &amp; Sinkronisasi Google Sheets</p>
+      </div>
+      <div class="period-bar">
+        <label for="selTriwulan">Triwulan:</label>
+        <select id="selTriwulan">
+          <option value="TW I">Triwulan I (Jan–Mar)</option>
+          <option value="TW II">Triwulan II (Apr–Jun)</option>
+          <option value="TW III">Triwulan III (Jul–Sep)</option>
+          <option value="TW IV">Triwulan IV (Okt–Des)</option>
+        </select>
+
+        <label for="inpTahun">Tahun:</label>
+        <input type="number" id="inpTahun" min="2020" max="2035" style="width: 86px;" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Pengaturan Google Sheets & Gemini AI -->
+    <details class="card config-card no-print" id="configDetails">
+      <summary>
+        <span>⚙️ Pengaturan Integrasi Google Sheets &amp; Gemini AI</span>
+        <span class="sync-status" id="syncStatusBadge">Mode Lokal</span>
+      </summary>
+      <div class="config-body">
+        <div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="inpSheetUrl">URL Web App Google Apps Script (berakhiran /exec)</label>
+            <input type="url" id="inpSheetUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btnSaveConfig">Simpan Pengaturan</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnPullSheet">Muat dari Google Sheet</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnSyncAllSheet">Sinkronkan Semua ke Sheet</button>
+          </div>
+        </div>
+        <div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="inpGeminiKey">Gemini API Key (untuk menyusun narasi laporan)</label>
+            <input type="password" id="inpGeminiKey" placeholder="AIzaSy..." />
+          </div>
+          <div style="font-size:0.78rem;color:var(--muted);">
+            Key &amp; URL disimpan di browser perangkat ini saja (localStorage). Model: <code>gemini-2.5-flash</code>.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Identitas Pegawai / Pejabat Penilai -->
+    <section class="card pegawai-bar no-print">
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="inpNamaPegawai">Nama Pegawai (Seksi PMD)</label>
+        <input type="text" id="inpNamaPegawai" placeholder="Masukkan nama lengkap & gelar" />
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="inpNipPegawai">NIP</label>
+        <input type="text" id="inpNipPegawai" placeholder="Masukkan NIP" />
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="inpAtasan">Pejabat Penilai / Kasi PMD</label>
+        <input type="text" id="inpAtasan" placeholder="Nama Kasi PMD / Camat Sirampog" />
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="inpNipAtasan">NIP Pejabat Penilai</label>
+        <input type="text" id="inpNipAtasan" placeholder="Masukkan NIP atasan" />
+      </div>
+    </section>
+
+    <!-- Ringkasan Statistik 7 Item -->
+    <section class="stats-grid no-print" id="statsGrid"></section>
+
+    <!-- Header Ringkas Khusus Cetak Lampiran PDF -->
+    <div class="print-header">
+      <h2 id="printDocTitle">Laporan "Kegiatan"</h2>
+    </div>
+
+    <div class="main-grid">
+      <!-- Form Input Laporan -->
+      <section class="card form-card no-print">
+        <div class="card-header">
+          <h2 id="formTitle">Tambah Catatan Laporan</h2>
+          <button type="button" class="btn btn-outline btn-sm" id="btnBatalEdit" style="display:none;">Batal Edit</button>
+        </div>
+
+        <form id="laporanForm">
+          <input type="hidden" id="editId" />
+
+          <div class="form-group">
+            <label for="selKategori">1–7 Item Laporan Triwulan *</label>
+            <select id="selKategori" required>
+              <option value="Kegiatan Musrenbang Desa" data-short="Musrenbang Desa">1. Terkait dengan Musrenbang Desa</option>
+              <option value="Kegiatan Musrenbang Kecamatan" data-short="Musrenbang Kecamatan">2. Musrenbang Kecamatan</option>
+              <option value="Kegiatan Monev Dana Desa" data-short="Monev Dana Desa">3. Monev Dana Desa</option>
+              <option value="Kegiatan Monev dan Pembinaan BUMDes" data-short="Monev & Pembinaan BUMDes">4. Monev dan Pembinaan BUMDes</option>
+              <option value="Kegiatan Pembinaan PKK" data-short="Pembinaan PKK">5. Pembinaan PKK</option>
+              <option value="Kegiatan Data Statistik UMKM, Lembaga Ekonomi, dan Lainnya" data-short="Data Statistik (UMKM, dll)">6. Data Statistik terkait UMKM, Lembaga Ekonomi, dan Lainnya</option>
+              <option value="Tugas Lain yang Diberikan Atasan" data-short="Tugas Lain dari Atasan">7. Tugas Lain yang Diberikan Atasan</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inpTanggal">Tanggal Pelaksanaan *</label>
+              <input type="date" id="inpTanggal" required />
+            </div>
+            <div class="form-group">
+              <label for="inpLokasi">Desa / Lokasi / Sasaran</label>
+              <input
+                type="text"
+                id="inpLokasi"
+                list="daftarDesaSirampog"
+                placeholder="Pilih atau ketik desa di Kec. Sirampog"
+              />
+              <datalist id="daftarDesaSirampog">
+                <option value="Desa Batursari"></option>
+                <option value="Desa Benda"></option>
+                <option value="Desa Buniwah"></option>
+                <option value="Desa Dawuhan"></option>
+                <option value="Desa Igirklanceng"></option>
+                <option value="Desa Kaligiri"></option>
+                <option value="Desa Kaliloka"></option>
+                <option value="Desa Manggis"></option>
+                <option value="Desa Mendala"></option>
+                <option value="Desa Mlayang"></option>
+                <option value="Desa Plompong"></option>
+                <option value="Desa Sridadi"></option>
+                <option value="Desa Wanareja"></option>
+                <option value="Pendopo Kec. Sirampog"></option>
+                <option value="Seluruh 13 Desa Kec. Sirampog"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Pilihan Cepat 13 Desa Kec. Sirampog</label>
+            <div class="quick-desa-wrap" id="quickDesaChips"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="inpJudul">Uraian Kegiatan / Pokok Laporan *</label>
+            <input type="text" id="inpJudul" placeholder="Contoh: Pendampingan Musrenbangdes RKPDes Tahun 2027" required />
+          </div>
+
+          <!-- Kolom Khusus Item Penilaian Data UMKM, Lembaga Ekonomi & Capaian -->
+          <div class="umkm-stats-fields" id="umkmStatsFields">
+            <div class="umkm-stats-title">Isian Khusus Data Statistik UMKM &amp; Lembaga Ekonomi</div>
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="inpJumlahUmkm">Jumlah UMKM</label>
+                <input type="number" id="inpJumlahUmkm" min="0" step="1" placeholder="0" />
+              </div>
+              <div class="form-group">
+                <label for="inpJumlahLembaga">Lembaga Ekonomi</label>
+                <input type="number" id="inpJumlahLembaga" min="0" step="1" placeholder="0" />
+              </div>
+              <div class="form-group">
+                <label for="inpAngkaCapaian">Jumlah Capaian</label>
+                <input type="number" id="inpAngkaCapaian" min="0" step="1" placeholder="0" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="inpOutput">Output / Capaian / Angka Statistik</label>
+              <input type="text" id="inpOutput" placeholder="Contoh: 45 UMKM terdata / 13 Lembaga ekonomi aktif" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inpCatatan">Catatan Ringkas / Tindak Lanjut / Bukti Dukung</label>
+            <textarea id="inpCatatan" rows="3" placeholder="Ringkasan hasil, kendala di lapangan, atau tautan/arsip dokumen..."></textarea>
+          </div>
+
+          <!-- Tambahan: Inputan Narasi Laporan dengan Gemini AI -->
+          <div class="form-group ai-box">
+            <div class="label-row">
+              <label for="inpLaporanAi">Narasi Laporan Lengkap (Gemini AI)</label>
+              <button type="button" class="btn btn-ai btn-sm" id="btnGenerateAi">✨ Susun dengan Gemini AI</button>
+            </div>
+            <textarea
+              id="inpLaporanAi"
+              rows="5"
+              placeholder="Klik 'Susun dengan Gemini AI' untuk mengubah Catatan Ringkas di atas menjadi narasi laporan SKP yang formal dan rapi..."
+            ></textarea>
+            <div class="ai-hint" id="aiStatusText">
+              Pastikan API Key Gemini sudah diisi pada panel Pengaturan di bagian atas.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inpFoto">Foto Dokumentasi Kegiatan</label>
+            <input type="file" id="inpFoto" accept="image/*" />
+            <div class="photo-preview-box" id="photoPreviewBox">
+              <img id="photoPreviewImg" alt="Pratinjau foto dokumentasi kegiatan" />
+              <div class="photo-preview-footer">
+                <span id="photoInfoText">Dokumentasi siap disimpan</span>
+                <button type="button" class="btn btn-danger btn-sm" id="btnHapusFoto">Hapus Foto</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button type="submit" class="btn btn-primary" id="btnSimpan">Simpan ke Triwulan Ini</button>
+            <button type="reset" class="btn btn-outline">Reset Form</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Daftar & Rekap Laporan -->
+      <section class="card">
+        <div class="card-header">
+          <h2 id="listHeading">Rekap Laporan Triwulan</h2>
+          <div class="actions-row no-print" style="margin-top:0;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv">Export CSV</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportJson">Backup JSON</button>
+            <label class="btn btn-outline btn-sm" style="margin:0;">
+              Import JSON
+              <input type="file" id="inpImportJson" accept=".json" style="display:none;" />
+            </label>
+            <button type="button" class="btn btn-primary btn-sm" id="btnPrint">Cetak / PDF Lampiran</button>
+          </div>
+        </div>
+
+        <div class="toolbar no-print">
+          <div class="toolbar-left">
+            <select id="filterKategori">
+              <option value="ALL">Semua 7 Item Laporan</option>
+              <option value="Kegiatan Musrenbang Desa">1. Musrenbang Desa</option>
+              <option value="Kegiatan Musrenbang Kecamatan">2. Musrenbang Kecamatan</option>
+              <option value="Kegiatan Monev Dana Desa">3. Monev Dana Desa</option>
+              <option value="Kegiatan Monev dan Pembinaan BUMDes">4. Monev &amp; Pembinaan BUMDes</option>
+              <option value="Kegiatan Pembinaan PKK">5. Pembinaan PKK</option>
+              <option value="Kegiatan Data Statistik UMKM, Lembaga Ekonomi, dan Lainnya">6. Data Statistik (UMKM, dll)</option>
+              <option value="Tugas Lain yang Diberikan Atasan">7. Tugas Lain dari Atasan</option>
+            </select>
+            <select id="selFotoLayout" title="Tata letak foto saat tampil & cetak PDF">
+              <option value="single">Tata Letak: 1 Foto / Baris</option>
+              <option value="grid2">Tata Letak: Grid 2 Foto / Baris</option>
+            </select>
+            <input type="search" id="searchInput" placeholder="Cari desa, kegiatan, output..." />
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" id="btnHapusPeriode">Hapus Data Periode Ini</button>
+        </div>
+
+        <div class="item-list" id="itemList"></div>
+
+        <!-- Area Cetak Khusus Rekap Tabel -->
+        <div class="print-rekap-box" id="printRekapBox"></div>
+		
+        <div class="print-sign text-white">
+		  <div class="sign-box">
+            <div>Mengetahui / Menyetujui,</div>
+            <div>Pejabat Penilai Kinerja</div>
+            <div class="sign-space"></div>
+            <div><strong id="signAtasan">( ................................. )</strong></div>
+            <div>NIP. <span id="signNipAtasan">-</span></div>
+          </div>
+          <div class="sign-box">
+            <div>Sirampog, <span id="signTanggalCetak"></span></div>
+            <div>Pegawai yang Dinilai</div>
+            <div class="sign-space"></div>
+            <div><strong id="signPegawai">( ................................. )</strong></div>
+            <div>NIP. <span id="signNipPegawai">-</span></div>
+          </div>
+        </div>
+		
+      </section>
+    </div>
+
+    <!-- Rekap Tabel Statistik UMKM, Lembaga Ekonomi Desa, dan Rekap per Desa -->
+    <section class="card rekap-section no-print">
+      <div class="card-header">
+        <h2 id="rekapTableHeading">Rekap Tabel Statistik &amp; Wilayah Desa</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="btnPrintTable">Cetak Rekap Tabel Ini</button>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="umkm">Rekap Data Statistik UMKM</button>
+        <button type="button" class="tab-btn" data-tab="lembaga">Rekap Lembaga Ekonomi Desa</button>
+        <button type="button" class="tab-btn" data-tab="desa">Rekap per Desa / Lokasi</button>
+      </div>
+
+      <div id="rekapTableContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    const DESA_SIRAMPOG = [
+      "Batursari",
+      "Benda",
+      "Buniwah",
+      "Dawuhan",
+      "Igirklanceng",
+      "Kaligiri",
+      "Kaliloka",
+      "Manggis",
+      "Mendala",
+      "Mlayang",
+      "Plompong",
+      "Sridadi",
+      "Wanareja"
+    ];
+
+    const KATEGORI_UMKM = "Kegiatan Data Statistik UMKM, Lembaga Ekonomi, dan Lainnya";
+
+    const KATEGORI_ITEMS = [
+      { value: "Kegiatan Musrenbang Desa", short: "Musrenbang Desa" },
+      { value: "Kegiatan Musrenbang Kecamatan", short: "Musrenbang Kecamatan" },
+      { value: "Kegiatan Monev Dana Desa", short: "Monev Dana Desa" },
+      { value: "Kegiatan Monev dan Pembinaan BUMDes", short: "Monev & Pembinaan BUMDes" },
+      { value: "Kegiatan Pembinaan PKK", short: "Pembinaan PKK" },
+      { value: KATEGORI_UMKM, short: "Data Statistik (UMKM, dll)" },
+      { value: "Tugas Lain yang Diberikan Atasan", short: "Tugas Lain dari Atasan" }
+    ];
+
+    const STORAGE_KEY = "skp_pmd_sirampog_v7";
+    const CONFIG_KEY = "skp_pmd_sirampog_config_v1";
+
+    let config = {
+      sheetUrl: "",
+      geminiApiKey: ""
+    };
+
+    let state = {
+      triwulan: "TW IV",
+      tahun: new Date().getFullYear(),
+      fotoLayout: "single",
+      activeRekapTab: "umkm",
+      profil: {
+        nama: "",
+        nip: "",
+        atasan: "",
+        nipAtasan: ""
+      },
+      items: []
+    };
+
+    let currentPhotoData = "";
+
+    function setSyncBadge(text, mode = "") {
+      const el = document.getElementById("syncStatusBadge");
+      el.textContent = text;
+      el.className = "sync-status" + (mode ? " " + mode : "");
+    }
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        if (raw) {
+          config = { ...config, ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        console.error("Gagal memuat config:", e);
+      }
+      document.getElementById("inpSheetUrl").value = config.sheetUrl || "";
+      document.getElementById("inpGeminiKey").value = config.geminiApiKey || "";
+      setSyncBadge(config.sheetUrl ? "Terhubung ke Sheet" : "Mode Lokal", config.sheetUrl ? "ok" : "");
+    }
+
+    function saveConfig() {
+      config.sheetUrl = document.getElementById("inpSheetUrl").value.trim();
+      config.geminiApiKey = document.getElementById("inpGeminiKey").value.trim();
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+      setSyncBadge(config.sheetUrl ? "Terhubung ke Sheet" : "Mode Lokal", config.sheetUrl ? "ok" : "");
+    }
+
+    // ---- Integrasi Google Sheets ----
+    async function sendToSheet(payload) {
+      if (!config.sheetUrl) return false;
+      setSyncBadge("Menyimpan ke Sheet...", "loading");
+      try {
+        const res = await fetch(config.sheetUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === "ok") {
+          setSyncBadge("Tersinkron ke Sheet", "ok");
+          return true;
+        }
+        setSyncBadge("Gagal sinkron", "err");
+        console.error("Sheet error:", data);
+        return false;
+      } catch (err) {
+        setSyncBadge("Offline / Gagal konek Sheet", "err");
+        console.error("Fetch Sheet error:", err);
+        return false;
+      }
+    }
+
+    async function pullFromSheet(silent = false) {
+      if (!config.sheetUrl) {
+        if (!silent) alert("Isi URL Web App Google Apps Script terlebih dahulu.");
+        return;
+      }
+      setSyncBadge("Memuat dari Sheet...", "loading");
+      try {
+        const res = await fetch(config.sheetUrl + "?action=getAll");
+        const data = await res.json();
+        if (data.status === "ok" && Array.isArray(data.items)) {
+          state.items = data.items;
+          saveState();
+          renderAll();
+          setSyncBadge(`Dimuat (${data.items.length} data)`, "ok");
+          if (!silent) alert(`Berhasil memuat ${data.items.length} data dari Google Sheets.`);
+        } else {
+          setSyncBadge("Format respon salah", "err");
+          if (!silent) alert("Gagal membaca data dari Google Sheets.");
+        }
+      } catch (err) {
+        setSyncBadge("Gagal memuat Sheet", "err");
+        console.error("Pull Sheet error:", err);
+        if (!silent) alert("Gagal terhubung ke Google Sheets. Periksa URL Web App dan izin akses (Anyone).");
+      }
+    }
+
+    // ---- Integrasi Gemini AI ----
+    async function generateLaporanAi() {
+      const apiKey = document.getElementById("inpGeminiKey").value.trim() || config.geminiApiKey;
+      const statusEl = document.getElementById("aiStatusText");
+      const btn = document.getElementById("btnGenerateAi");
+
+      if (!apiKey) {
+        document.getElementById("configDetails").open = true;
+        document.getElementById("inpGeminiKey").focus();
+        statusEl.textContent = "Silakan masukkan Gemini API Key di panel Pengaturan terlebih dahulu.";
+        return;
+      }
+
+      const catatan = document.getElementById("inpCatatan").value.trim();
+      const judul = document.getElementById("inpJudul").value.trim();
+      const kategori = document.getElementById("selKategori").value;
+      const tanggal = document.getElementById("inpTanggal").value;
+      const lokasi = document.getElementById("inpLokasi").value.trim();
+      const isUmkm = kategori === KATEGORI_UMKM;
+      const jmlUmkm = isUmkm ? document.getElementById("inpJumlahUmkm").value : "";
+      const jmlLembaga = isUmkm ? document.getElementById("inpJumlahLembaga").value : "";
+      const capaian = isUmkm ? document.getElementById("inpAngkaCapaian").value : "";
+      const output = isUmkm ? document.getElementById("inpOutput").value.trim() : "";
+
+      if (!catatan && !judul) {
+        alert("Isi minimal Catatan Ringkas atau Uraian Kegiatan terlebih dahulu.");
+        return;
+      }
+
+      const statsText = isUmkm
+        ? `Data Statistik: Jumlah UMKM=${jmlUmkm || 0}, Lembaga Ekonomi=${jmlLembaga || 0}, Jumlah Capaian=${capaian || 0}, Output=${output || "-"}.`
+        : "";
+
+      const prompt = `Anda adalah staf ahli administrasi pemerintahan pada Seksi Pemberdayaan Masyarakat dan Desa (PMD) Kecamatan Sirampog, Kabupaten Brebes.
+Susunlah laporan narasi kinerja SKP yang formal, ringkas, objektif, dan profesional dalam Bahasa Indonesia berdasarkan data berikut:
+
+- Periode: ${state.triwulan} Tahun ${state.tahun}
+- Kategori SKP: ${kategori}
+- Tanggal Pelaksanaan: ${tanggal || "-"}
+- Lokasi/Sasaran: ${lokasi || "-"}
+- Pokok Kegiatan: ${judul || "-"}
+${statsText}
+- Catatan Ringkas / Tindak Lanjut / Bukti Dukung: ${catatan || "-"}
+
+Ketentuan penulisan:
+1. Tulis 1 hingga 2 paragraf yang siap langsung dicetak ke dalam lampiran SKP.
+2. Gunakan bahasa dinas yang lugas, tidak bertele-tele, tanpa markdown/tanda bintang (**), dan tanpa kalimat pembuka/penutup seperti "Berikut adalah laporan...".`;
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Menyusun...";
+      statusEl.textContent = "Menghubungi Gemini AI untuk menyusun narasi laporan...";
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                temperature: 0.4,
+                maxOutputTokens: 512
+              }
+            })
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error?.message || "Gagal memanggil Gemini API");
+        }
+
+        const text =
+          data.candidates?.[0]?.content?.parts
+            ?.map((p) => p.text || "")
+            .join("")
+            .trim() || "";
+
+        if (!text) {
+          throw new Error("Respon AI kosong.");
+        }
+
+        document.getElementById("inpLaporanAi").value = text;
+        statusEl.textContent = "Narasi laporan berhasil disusun oleh Gemini AI. Silakan periksa atau sesuaikan bila perlu.";
+      } catch (err) {
+        console.error("Gemini AI error:", err);
+        statusEl.textContent = "Gagal menyusun laporan: " + err.message;
+        alert("Gagal menyusun laporan dengan Gemini AI:\n" + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Susun dengan Gemini AI";
+      }
+    }
+
+    function syncUmkmFieldsVisibility(clearWhenHidden = true) {
+      const kat = document.getElementById("selKategori").value;
+      const isUmkmItem = kat === KATEGORI_UMKM;
+      const box = document.getElementById("umkmStatsFields");
+      box.classList.toggle("active", isUmkmItem);
+
+      if (!isUmkmItem && clearWhenHidden) {
+        document.getElementById("inpJumlahUmkm").value = "";
+        document.getElementById("inpJumlahLembaga").value = "";
+        document.getElementById("inpAngkaCapaian").value = "";
+        document.getElementById("inpOutput").value = "";
+      }
+    }
+
+    function renderQuickDesaChips() {
+      const wrap = document.getElementById("quickDesaChips");
+      const inpLokasi = document.getElementById("inpLokasi");
+      const chipsHtml =
+        DESA_SIRAMPOG.map(
+          (desa) => `<button type="button" class="desa-chip" data-value="Desa ${desa}">${desa}</button>`
+        ).join("") +
+        `<button type="button" class="desa-chip" data-value="Seluruh 13 Desa Kec. Sirampog">13 Desa</button>`;
+
+      wrap.innerHTML = chipsHtml;
+      wrap.querySelectorAll(".desa-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          inpLokasi.value = btn.dataset.value;
+          inpLokasi.focus();
+        });
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem("skp_pmd_sirampog_v6") ||
+          localStorage.getItem("skp_pmd_sirampog_v5") ||
+          localStorage.getItem("skp_pmd_sirampog_v4") ||
+          localStorage.getItem("skp_pmd_sirampog_v3") ||
+          localStorage.getItem("skp_pmd_sirampog_v2") ||
+          localStorage.getItem("skp_pmd_sirampog_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            fotoLayout: parsed.fotoLayout === "grid2" ? "grid2" : "single",
+            activeRekapTab: ["umkm", "lembaga", "desa"].includes(parsed.activeRekapTab)
+              ? parsed.activeRekapTab
+              : "umkm",
+            profil: { ...state.profil, ...(parsed.profil || {}) },
+            items: Array.isArray(parsed.items) ? parsed.items : []
+          };
+        }
+      } catch (e) {
+        console.error("Gagal memuat data:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        alert("Penyimpanan browser penuh. Coba hapus beberapa foto dokumentasi lama atau lakukan Backup JSON.");
+      }
+    }
+
+    function applyPhotoLayoutClass() {
+      const listEl = document.getElementById("itemList");
+      listEl.classList.toggle("grid-2-photo", state.fotoLayout === "grid2");
+    }
+
+    function setPhotoPreview(dataUrl, labelText = "Dokumentasi siap disimpan") {
+      currentPhotoData = dataUrl || "";
+      const box = document.getElementById("photoPreviewBox");
+      const img = document.getElementById("photoPreviewImg");
+      const info = document.getElementById("photoInfoText");
+
+      if (currentPhotoData) {
+        img.src = currentPhotoData;
+        info.textContent = labelText;
+        box.classList.add("active");
+      } else {
+        img.removeAttribute("src");
+        info.textContent = "";
+        box.classList.remove("active");
+        document.getElementById("inpFoto").value = "";
+      }
+    }
+
+    function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function getPeriodeItems() {
+      return state.items.filter(
+        (it) => it.triwulan === state.triwulan && Number(it.tahun) === Number(state.tahun)
+      );
+    }
+
+    function getFilteredItems() {
+      const kat = document.getElementById("filterKategori").value;
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      return getPeriodeItems()
+        .filter((it) => {
+          if (kat !== "ALL" && it.kategori !== kat) return false;
+          if (!q) return true;
+          const hay = `${it.kategori} ${it.lokasi} ${it.judul} ${it.output} ${it.catatan} ${it.laporanAi || ""} ${it.tanggal}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .sort((a, b) => (a.tanggal || "").localeCompare(b.tanggal || ""));
+    }
+
+    function formatAngka(n) {
+      const num = Number(n) || 0;
+      return num.toLocaleString("id-ID");
+    }
+
+    function buildRekapHtml(tabType) {
+      const periodeItems = getPeriodeItems().filter((it) => it.kategori === KATEGORI_UMKM);
+
+      if (tabType === "umkm") {
+        const totalUmkm = periodeItems.reduce((acc, r) => acc + (Number(r.jumlahUmkm) || 0), 0);
+        const totalCapaian = periodeItems.reduce((acc, r) => acc + (Number(r.angkaCapaian) || 0), 0);
+
+        if (periodeItems.length === 0) {
+          return `<div class="empty-state">Belum ada data item penilaian Data Statistik UMKM pada <strong>${state.triwulan} ${state.tahun}</strong>.</div>`;
+        }
+
+        const bodyRows = periodeItems
+          .map(
+            (r, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(r.tanggal || "-")}</td>
+            <td>${escapeHtml(r.lokasi || "-")}</td>
+            <td>${escapeHtml(r.judul)}</td>
+            <td class="num">${formatAngka(r.jumlahUmkm)}</td>
+            <td class="num">${formatAngka(r.angkaCapaian)}</td>
+            <td>${escapeHtml(r.output || "-")}</td>
+          </tr>
+        `
+          )
+          .join("");
+
+        return `
+          <div class="table-wrap">
+            <table class="rekap-table">
+              <thead>
+                <tr>
+                  <th style="width:44px;">No</th>
+                  <th>Tanggal</th>
+                  <th>Desa / Lokasi</th>
+                  <th>Uraian Kegiatan / Pendataan</th>
+                  <th class="num">Jumlah UMKM</th>
+                  <th class="num">Jumlah Capaian</th>
+                  <th>Output / Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>${bodyRows}</tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4">Total (${state.triwulan} ${state.tahun})</td>
+                  <td class="num">${formatAngka(totalUmkm)}</td>
+                  <td class="num">${formatAngka(totalCapaian)}</td>
+                  <td>${periodeItems.length} entri</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+      }
+
+      if (tabType === "lembaga") {
+        const totalLembaga = periodeItems.reduce((acc, r) => acc + (Number(r.jumlahLembaga) || 0), 0);
+        const totalCapaian = periodeItems.reduce((acc, r) => acc + (Number(r.angkaCapaian) || 0), 0);
+
+        if (periodeItems.length === 0) {
+          return `<div class="empty-state">Belum ada data item penilaian Lembaga Ekonomi pada <strong>${state.triwulan} ${state.tahun}</strong>.</div>`;
+        }
+
+        const bodyRows = periodeItems
+          .map(
+            (r, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(r.tanggal || "-")}</td>
+            <td>${escapeHtml(r.lokasi || "-")}</td>
+            <td>${escapeHtml(r.judul)}</td>
+            <td class="num">${formatAngka(r.jumlahLembaga)}</td>
+            <td class="num">${formatAngka(r.angkaCapaian)}</td>
+            <td>${escapeHtml(r.output || "-")}</td>
+          </tr>
+        `
+          )
+          .join("");
+
+        return `
+          <div class="table-wrap">
+            <table class="rekap-table">
+              <thead>
+                <tr>
+                  <th style="width:44px;">No</th>
+                  <th>Tanggal</th>
+                  <th>Desa / Lokasi</th>
+                  <th>Uraian Pendataan / Pembinaan</th>
+                  <th class="num">Lembaga Ekonomi</th>
+                  <th class="num">Jumlah Capaian</th>
+                  <th>Output / Capaian</th>
+                </tr>
+              </thead>
+              <tbody>${bodyRows}</tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="4">Total (${state.triwulan} ${state.tahun})</td>
+                  <td class="num">${formatAngka(totalLembaga)}</td>
+                  <td class="num">${formatAngka(totalCapaian)}</td>
+                  <td>${periodeItems.length} entri</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        `;
+      }
+
+      if (periodeItems.length === 0) {
+        return `<div class="empty-state">Belum ada data statistik per desa pada <strong>${state.triwulan} ${state.tahun}</strong>.</div>`;
+      }
+
+      const mapDesa = new Map();
+      for (const it of periodeItems) {
+        const key = (it.lokasi || "").trim() || "Belum Diisi / Umum";
+        if (!mapDesa.has(key)) {
+          mapDesa.set(key, {
+            desa: key,
+            jumlahEntri: 0,
+            totalUmkm: 0,
+            totalLembaga: 0,
+            totalCapaian: 0
+          });
+        }
+        const entry = mapDesa.get(key);
+        entry.jumlahEntri += 1;
+        entry.totalUmkm += Number(it.jumlahUmkm) || 0;
+        entry.totalLembaga += Number(it.jumlahLembaga) || 0;
+        entry.totalCapaian += Number(it.angkaCapaian) || 0;
+      }
+
+      const desaRows = Array.from(mapDesa.values()).sort((a, b) => a.desa.localeCompare(b.desa, "id"));
+      const grandEntri = desaRows.reduce((s, d) => s + d.jumlahEntri, 0);
+      const grandUmkm = desaRows.reduce((s, d) => s + d.totalUmkm, 0);
+      const grandLembaga = desaRows.reduce((s, d) => s + d.totalLembaga, 0);
+      const grandCapaian = desaRows.reduce((s, d) => s + d.totalCapaian, 0);
+
+      const bodyRows = desaRows
+        .map(
+          (d, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(d.desa)}</strong></td>
+          <td class="num">${formatAngka(d.jumlahEntri)}</td>
+          <td class="num">${formatAngka(d.totalUmkm)}</td>
+          <td class="num">${formatAngka(d.totalLembaga)}</td>
+          <td class="num">${formatAngka(d.totalCapaian)}</td>
+        </tr>
+      `
+        )
+        .join("");
+
+      return `
+        <div class="table-wrap">
+          <table class="rekap-table">
+            <thead>
+              <tr>
+                <th style="width:44px;">No</th>
+                <th>Desa / Lokasi</th>
+                <th class="num">Jumlah Entri</th>
+                <th class="num">Jumlah UMKM</th>
+                <th class="num">Lembaga Ekonomi</th>
+                <th class="num">Jumlah Capaian</th>
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Total Keseluruhan (${state.triwulan} ${state.tahun})</td>
+                <td class="num">${formatAngka(grandEntri)}</td>
+                <td class="num">${formatAngka(grandUmkm)}</td>
+                <td class="num">${formatAngka(grandLembaga)}</td>
+                <td class="num">${formatAngka(grandCapaian)}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderRekapTable() {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === state.activeRekapTab);
+      });
+
+      const titles = {
+        umkm: "Rekap Data Statistik UMKM",
+        lembaga: "Rekap Lembaga Ekonomi Desa",
+        desa: "Rekap per Desa / Lokasi (Data UMKM)"
+      };
+
+      document.getElementById("rekapTableHeading").textContent =
+        `${titles[state.activeRekapTab]} — ${state.triwulan} ${state.tahun}`;
+
+      const html = buildRekapHtml(state.activeRekapTab);
+      document.getElementById("rekapTableContainer").innerHTML = html;
+      document.getElementById("printRekapBox").innerHTML =
+        `<h3 style="margin-bottom:8px;font-size:11pt;">${escapeHtml(titles[state.activeRekapTab])} (${state.triwulan} ${state.tahun})</h3>` +
+        html;
+    }
+
+    function renderStats() {
+      const periodeItems = getPeriodeItems();
+      const grid = document.getElementById("statsGrid");
+
+      const totalCard = `
+        <div class="stat-card">
+          <div class="label">Total Laporan (${state.triwulan} ${state.tahun})</div>
+          <div class="value">${periodeItems.length}</div>
+          <div class="sub">Akumulasi seluruh item</div>
+        </div>
+      `;
+
+      const perKatCards = KATEGORI_ITEMS.map((katObj, idx) => {
+        const count = periodeItems.filter((i) => i.kategori === katObj.value).length;
+        return `
+          <div class="stat-card">
+            <div class="label">Item ${idx + 1}: ${escapeHtml(katObj.short)}</div>
+            <div class="value">${count}</div>
+            <div class="sub">${count > 0 ? "Tercatat" : "Belum ada entri"}</div>
+          </div>
+        `;
+      }).join("");
+
+      grid.innerHTML = totalCard + perKatCards;
+    }
+
+    function renderPrintMeta() {
+      const docTitleEl = document.getElementById("printDocTitle");
+      if (document.body.classList.contains("print-table-mode")) {
+        const titles = {
+          umkm: "Laporan Data Statistik UMKM",
+          lembaga: "Laporan Lembaga Ekonomi Desa",
+          desa: "Laporan Rekap per Desa Data UMKM"
+        };
+        docTitleEl.textContent = `Laporan "${titles[state.activeRekapTab]}"`;
+      } else {
+        const katFilter = document.getElementById("filterKategori").value;
+        if (katFilter === "ALL") {
+          docTitleEl.textContent = `Lampiran Sasaran Kinerja Pegawai - ${state.triwulan} ${state.tahun}`;
+        } else {
+          docTitleEl.textContent = `Laporan "${katFilter}"`;
+        }
+      }
+
+      document.getElementById("signPegawai").textContent = state.profil.nama || "( ........................................ )";
+      document.getElementById("signNipPegawai").textContent = state.profil.nip || "-";
+      document.getElementById("signAtasan").textContent = state.profil.atasan || "( ........................................ )";
+      document.getElementById("signNipAtasan").textContent = state.profil.nipAtasan || "-";
+
+      const now = new Date();
+      document.getElementById("signTanggalCetak").textContent = now.toLocaleDateString("id-ID", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function renderList() {
+	  const listEl = document.getElementById("itemList");
+	  const headingEl = document.getElementById("listHeading");
+	  applyPhotoLayoutClass();
+
+	  const items = Array.isArray(getFilteredItems()) ? getFilteredItems() : [];
+	  const filterEl = document.getElementById("filterKategori");
+	  const katFilter = filterEl ? filterEl.value : "ALL";
+
+	  if (headingEl) {
+		headingEl.textContent =
+		  katFilter === "ALL"
+			? `Sasaran Kinerja Pegawai: Semua 7 Item (${items.length})`
+			: `Sasaran Kinerja Pegawai: ${katFilter || "Tanpa Kategori"} (${items.length})`;
+	  }
+
+	  if (items.length === 0) {
+		listEl.innerHTML = `
+		  <div class="empty-state">
+			Belum ada data laporan untuk <strong>${escapeHtml(state.triwulan)} ${escapeHtml(state.tahun)}</strong> dengan filter saat ini.<br/>
+			Silakan tambahkan kegiatan melalui form di sebelah kiri.
+		  </div>
+		`;
+		return;
+	  }
+
+	  listEl.innerHTML = items
+		.map((it) => {
+		  const kategori = it?.kategori || "Tanpa Kategori";
+		  const isUmkm = kategori === KATEGORI_UMKM;
+		  const angkaBadges = [];
+		  if (isUmkm && Number(it.jumlahUmkm) > 0) angkaBadges.push(`UMKM: ${formatAngka(it.jumlahUmkm)}`);
+		  if (isUmkm && Number(it.jumlahLembaga) > 0) angkaBadges.push(`Lembaga Ekonomi: ${formatAngka(it.jumlahLembaga)}`);
+		  if (isUmkm && Number(it.angkaCapaian) > 0) angkaBadges.push(`Capaian: ${formatAngka(it.angkaCapaian)}`);
+
+		  return `
+			<article class="item-card">
+			  <div class="item-top">
+				<div>
+				  <span class="badge">${escapeHtml(kategori)}</span>
+				  <div class="item-title">${escapeHtml(it.judul || "-")}</div>
+				  <div class="item-meta">
+					Tanggal: <strong>${escapeHtml(it.tanggal || "-")}</strong>
+					${it.lokasi ? ` • Lokasi/Sasaran: <strong>${escapeHtml(it.lokasi)}</strong>` : ""}
+					${angkaBadges.length ? ` • <strong>${escapeHtml(angkaBadges.join(" | "))}</strong>` : ""}
+				  </div>
+				</div>
+				<div class="item-actions no-print">
+				  <button type="button" class="btn btn-outline btn-sm" onclick="editItem('${escapeHtml(it.id)}')">Edit</button>
+				  <button type="button" class="btn btn-danger btn-sm" onclick="deleteItem('${escapeHtml(it.id)}')">Hapus</button>
+				</div>
+			  </div>
+			  ${isUmkm && it.output ? `<div class="item-output"><strong>Output / Capaian:</strong> ${escapeHtml(it.output)}</div>` : ""}
+			  ${it.catatan ? `<div class="item-desc"><strong>Catatan:</strong> ${escapeHtml(it.catatan)}</div>` : ""}
+			  ${it.laporanAi ? `<div class="item-ai-report"><strong>Lampiran SKP:</strong><br/>${escapeHtml(it.laporanAi)}</div>` : ""}
+			  ${
+				it.foto
+				  ? `<div class="item-photo-wrap">
+					   <img class="item-photo" src="${it.foto}" alt="Dokumentasi ${escapeHtml(it.judul || "")}" />
+					   <div class="item-photo-caption">Dokumentasi kegiatan${it.lokasi ? ` — ${escapeHtml(it.lokasi)}` : ""}</div>
+					 </div>`
+				  : ""
+			  }
+			</article>
+		  `;
+		})
+		.join("");
+	}
+
+    function renderAll() {
+      document.getElementById("selTriwulan").value = state.triwulan;
+      document.getElementById("inpTahun").value = state.tahun;
+      document.getElementById("selFotoLayout").value = state.fotoLayout;
+      document.getElementById("inpNamaPegawai").value = state.profil.nama;
+      document.getElementById("inpNipPegawai").value = state.profil.nip;
+      document.getElementById("inpAtasan").value = state.profil.atasan;
+      document.getElementById("inpNipAtasan").value = state.profil.nipAtasan;
+
+      syncUmkmFieldsVisibility(false);
+      renderStats();
+      renderPrintMeta();
+      renderList();
+      renderRekapTable();
+    }
+
+    function resetFormMode() {
+      document.getElementById("editId").value = "";
+      document.getElementById("formTitle").textContent = "Tambah Catatan Laporan";
+      document.getElementById("btnSimpan").textContent = "Simpan ke Triwulan Ini";
+      document.getElementById("btnBatalEdit").style.display = "none";
+      document.getElementById("laporanForm").reset();
+      document.getElementById("inpTanggal").valueAsDate = new Date();
+      document.getElementById("inpLaporanAi").value = "";
+      document.getElementById("aiStatusText").textContent =
+        "Pastikan API Key Gemini sudah diisi pada panel Pengaturan di bagian atas.";
+      setPhotoPreview("");
+      syncUmkmFieldsVisibility(true);
+    }
+
+    window.editItem = function (id) {
+      const target = state.items.find((i) => i.id === id);
+      if (!target) return;
+
+      document.getElementById("editId").value = target.id;
+      document.getElementById("selKategori").value = target.kategori;
+      syncUmkmFieldsVisibility(false);
+
+      document.getElementById("inpTanggal").value = target.tanggal || "";
+      document.getElementById("inpLokasi").value = target.lokasi || "";
+      document.getElementById("inpJudul").value = target.judul || "";
+
+      if (target.kategori === KATEGORI_UMKM) {
+        document.getElementById("inpJumlahUmkm").value = target.jumlahUmkm || "";
+        document.getElementById("inpJumlahLembaga").value = target.jumlahLembaga || "";
+        document.getElementById("inpAngkaCapaian").value = target.angkaCapaian || "";
+        document.getElementById("inpOutput").value = target.output || "";
+      } else {
+        document.getElementById("inpJumlahUmkm").value = "";
+        document.getElementById("inpJumlahLembaga").value = "";
+        document.getElementById("inpAngkaCapaian").value = "";
+        document.getElementById("inpOutput").value = "";
+      }
+
+      document.getElementById("inpCatatan").value = target.catatan || "";
+      document.getElementById("inpLaporanAi").value = target.laporanAi || "";
+      setPhotoPreview(target.foto || "", "Foto dokumentasi tersimpan");
+
+      document.getElementById("formTitle").textContent = "Edit Catatan Laporan";
+      document.getElementById("btnSimpan").textContent = "Perbarui Catatan";
+      document.getElementById("btnBatalEdit").style.display = "inline-flex";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.deleteItem = async function (id) {
+      if (!confirm("Hapus catatan laporan ini?")) return;
+      state.items = state.items.filter((i) => i.id !== id);
+      saveState();
+      renderAll();
+      if (config.sheetUrl) {
+        await sendToSheet({ action: "delete", id });
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function exportCsv() {
+      const rows = getFilteredItems();
+      if (rows.length === 0) {
+        alert("Tidak ada data untuk di-export.");
+        return;
+      }
+
+      const headers = [
+        "Triwulan",
+        "Tahun",
+        "Kategori",
+        "Tanggal",
+        "Lokasi/Sasaran",
+        "Uraian Kegiatan",
+        "Jumlah UMKM",
+        "Jumlah Lembaga Ekonomi",
+        "Jumlah Capaian",
+        "Output/Capaian",
+        "Catatan",
+        "Narasi Laporan AI",
+        "Status Foto"
+      ];
+      const csvLines = [
+        headers.map((h) => `"${h}"`).join(","),
+        ...rows.map((r) => {
+          const isUmkm = r.kategori === KATEGORI_UMKM;
+          return [
+            r.triwulan,
+            r.tahun,
+            r.kategori,
+            r.tanggal,
+            r.lokasi,
+            r.judul,
+            isUmkm ? r.jumlahUmkm || 0 : "",
+            isUmkm ? r.jumlahLembaga || 0 : "",
+            isUmkm ? r.angkaCapaian || 0 : "",
+            isUmkm ? r.output || "" : "",
+            r.catatan,
+            r.laporanAi || "",
+            r.foto ? "Ada Foto" : "Tidak Ada Foto"
+          ]
+            .map((v) => `"${String(v || "").replace(/"/g, '""')}"`)
+            .join(",");
+        })
+      ];
+
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Lampiran_SKP_PMD_Sirampog_${state.triwulan.replace(/\s+/g, "_")}_${state.tahun}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Backup_SKP_PMD_Sirampog_${state.triwulan.replace(/\s+/g, "_")}_${state.tahun}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJson(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !Array.isArray(imported.items)) {
+            alert("Format file JSON tidak sesuai.");
+            return;
+          }
+          if (!confirm("Data saat ini akan digabung/diperbarui dengan file backup JSON. Lanjutkan?")) return;
+
+          const existingIds = new Set(state.items.map((i) => i.id));
+          for (const item of imported.items) {
+            if (!existingIds.has(item.id)) {
+              state.items.push(item);
+            }
+          }
+          if (imported.profil) {
+            state.profil = { ...state.profil, ...imported.profil };
+          }
+          if (imported.fotoLayout === "grid2" || imported.fotoLayout === "single") {
+            state.fotoLayout = imported.fotoLayout;
+          }
+          if (["umkm", "lembaga", "desa"].includes(imported.activeRekapTab)) {
+            state.activeRekapTab = imported.activeRekapTab;
+          }
+          saveState();
+          renderAll();
+          alert("Import JSON berhasil.");
+        } catch (err) {
+          alert("Gagal membaca file JSON.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Event Listeners
+    document.getElementById("btnSaveConfig").addEventListener("click", () => {
+      saveConfig();
+      alert("Pengaturan Google Sheets & Gemini AI berhasil disimpan.");
+    });
+
+    document.getElementById("btnPullSheet").addEventListener("click", () => pullFromSheet(false));
+
+    document.getElementById("btnSyncAllSheet").addEventListener("click", async () => {
+      if (!config.sheetUrl) {
+        alert("Isi URL Web App Google Apps Script terlebih dahulu.");
+        return;
+      }
+      if (!confirm(`Kirim seluruh ${state.items.length} data lokal ke Google Sheet? (Isi sheet akan disesuaikan dengan data lokal saat ini)`)) return;
+      const ok = await sendToSheet({ action: "syncAll", items: state.items });
+      if (ok) alert("Seluruh data berhasil disinkronkan ke Google Sheets.");
+    });
+
+    document.getElementById("btnGenerateAi").addEventListener("click", generateLaporanAi);
+
+    document.getElementById("selKategori").addEventListener("change", () => {
+      syncUmkmFieldsVisibility(true);
+    });
+
+    document.getElementById("selTriwulan").addEventListener("change", (e) => {
+      state.triwulan = e.target.value;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("inpTahun").addEventListener("change", (e) => {
+      state.tahun = Number(e.target.value) || new Date().getFullYear();
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("selFotoLayout").addEventListener("change", (e) => {
+      state.fotoLayout = e.target.value === "grid2" ? "grid2" : "single";
+      saveState();
+      applyPhotoLayoutClass();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeRekapTab = btn.dataset.tab;
+        saveState();
+        renderRekapTable();
+      });
+    });
+
+    ["inpNamaPegawai", "inpNipPegawai", "inpAtasan", "inpNipAtasan"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        state.profil.nama = document.getElementById("inpNamaPegawai").value;
+        state.profil.nip = document.getElementById("inpNipPegawai").value;
+        state.profil.atasan = document.getElementById("inpAtasan").value;
+        state.profil.nipAtasan = document.getElementById("inpNipAtasan").value;
+        saveState();
+        renderPrintMeta();
+      });
+    });
+
+    document.getElementById("inpFoto").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        setPhotoPreview("");
+        return;
+      }
+      try {
+        const compressed = await compressImageFile(file);
+        setPhotoPreview(compressed, `Terlampir: ${file.name}`);
+      } catch (err) {
+        alert("Gagal memproses gambar dokumentasi.");
+      }
+    });
+
+    document.getElementById("btnHapusFoto").addEventListener("click", () => {
+      setPhotoPreview("");
+    });
+
+    document.getElementById("laporanForm").addEventListener("reset", () => {
+      setTimeout(() => {
+        setPhotoPreview("");
+        document.getElementById("inpTanggal").valueAsDate = new Date();
+        document.getElementById("inpLaporanAi").value = "";
+        syncUmkmFieldsVisibility(true);
+      }, 0);
+    });
+
+    document.getElementById("laporanForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("editId").value;
+      const kategori = document.getElementById("selKategori").value;
+      const isUmkm = kategori === KATEGORI_UMKM;
+
+      const payload = {
+        id: editId || "rpt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        triwulan: state.triwulan,
+        tahun: Number(state.tahun),
+        kategori,
+        tanggal: document.getElementById("inpTanggal").value,
+        lokasi: document.getElementById("inpLokasi").value.trim(),
+        judul: document.getElementById("inpJudul").value.trim(),
+        jumlahUmkm: isUmkm ? Number(document.getElementById("inpJumlahUmkm").value) || 0 : 0,
+        jumlahLembaga: isUmkm ? Number(document.getElementById("inpJumlahLembaga").value) || 0 : 0,
+        angkaCapaian: isUmkm ? Number(document.getElementById("inpAngkaCapaian").value) || 0 : 0,
+        output: isUmkm ? document.getElementById("inpOutput").value.trim() : "",
+        catatan: document.getElementById("inpCatatan").value.trim(),
+        laporanAi: document.getElementById("inpLaporanAi").value.trim(),
+        foto: currentPhotoData || ""
+      };
+
+      if (editId) {
+        const idx = state.items.findIndex((i) => i.id === editId);
+        if (idx !== -1) state.items[idx] = payload;
+      } else {
+        state.items.push(payload);
+      }
+
+      saveState();
+      resetFormMode();
+      renderAll();
+
+      if (config.sheetUrl) {
+        await sendToSheet({ action: "upsert", item: payload });
+      }
+    });
+
+    document.getElementById("btnBatalEdit").addEventListener("click", resetFormMode);
+    document.getElementById("filterKategori").addEventListener("change", () => {
+      renderPrintMeta();
+      renderList();
+    });
+    document.getElementById("searchInput").addEventListener("input", renderList);
+    document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+    document.getElementById("btnExportJson").addEventListener("click", exportJson);
+
+    document.getElementById("btnPrint").addEventListener("click", () => {
+      document.body.classList.remove("print-table-mode");
+      renderPrintMeta();
+      applyPhotoLayoutClass();
+      window.print();
+    });
+
+    document.getElementById("btnPrintTable").addEventListener("click", () => {
+      renderRekapTable();
+      document.body.classList.add("print-table-mode");
+      renderPrintMeta();
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove("print-table-mode");
+        renderPrintMeta();
+      }, 300);
+    });
+
+    document.getElementById("inpImportJson").addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        importJson(e.target.files[0]);
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("btnHapusPeriode").addEventListener("click", async () => {
+      const count = getPeriodeItems().length;
+      if (count === 0) {
+        alert("Tidak ada data pada periode ini.");
+        return;
+      }
+      if (!confirm(`Hapus semua ${count} catatan pada ${state.triwulan} ${state.tahun}?`)) return;
+      state.items = state.items.filter(
+        (i) => !(i.triwulan === state.triwulan && Number(i.tahun) === Number(state.tahun))
+      );
+      saveState();
+      renderAll();
+      if (config.sheetUrl) {
+        await sendToSheet({ action: "syncAll", items: state.items });
+      }
+    });
+
+    // Init
+    renderQuickDesaChips();
+    loadConfig();
+    loadState();
+    document.getElementById("inpTanggal").valueAsDate = new Date();
+    renderAll();
+  </script>
+</body>
+</html>
